@@ -1,165 +1,434 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>北京 48 小时</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=ZCOOL+KuaiLe&family=Ma+Shan+Zheng&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body {
-  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-  background-color: #EDE7DA;
-  padding: 16px;
-}
-.wrap {
-  max-width: 410px;
-  margin: 0 auto;
-  background: #fff;
-  background-image: 
-    linear-gradient(#f0f0f0 1px, transparent 1px),
-    linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
-  background-size: 24px 24px;
-  min-height: 92vh;
-  padding: 20px 16px;
-  border-radius: 12px;
-}
-.header-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  position: relative;
-}
-.header-title::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 6px;
-  background: #ffdd77;
-  z-index: -1;
-}
-.sub-desc {
-  color: #777;
-  font-size: 13px;
-  margin-bottom: 20px;
-}
-.tab-row {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-.tab {
-  flex: 1;
-  padding: 10px 4px;
-  text-align: center;
-  border-radius: 10px;
-  border: 1px solid #222;
-  font-size: 15px;
-  background: #fff;
-}
-.tab.active {
-  background: #222;
-  color: #fff;
-}
-.day-banner {
-  background: #fff;
-  border: 1px solid #222;
-  border-radius: 12px;
-  padding: 14px;
-  margin-bottom: 18px;
-  position: relative;
-}
-.day-banner .big-num {
-  font-size: 36px;
-  font-weight: bold;
-  color: #ed6035;
-  line-height: 1;
-}
-.day-banner .day-name {
-  font-size: 20px;
-  font-weight: 600;
-  margin: 4px 0 4px;
-}
-.day-banner .date-info {
-  font-size: 13px;
-  color: #666;
-}
-.dash-line {
-  border-bottom: 1px dashed #999;
-  margin: 10px 0;
-}
-.route-text {
-  font-size: 14px;
-  color: #444;
-}
-.item {
-  margin-bottom: 16px;
-}
-.time {
-  font-size: 14px;
-  color: #666;
-  margin-bottom: 4px;
-}
-.item-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.item-desc {
-  font-size: 14px;
-  color: #444;
-  line-height: 1.6;
-}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root{
+    --ink:#222;
+    --red:#ed6035;
+    --yellow:#ffd84d;
+    --blue:#4aa3ff;
+    --green:#7cc576;
+    --pink:#ff9aa2;
+    --paper:#f7f3ea;
+    --grid:#e6e0d0;
+  }
+
+  html,body{
+    background: #ece4d2;
+    font-family: "Gaegu", "Ma Shan Zheng", "Caveat", "Comic Sans MS", "Marker Felt", "Segoe UI", sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 18px 10px 40px;
+  }
+
+  /* 方格纸背景 */
+  .book{
+    max-width: 440px;
+    margin: 0 auto;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.12);
+    padding: 22px 18px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 胶带装饰 */
+  .tape{
+    position: absolute;
+    width: 90px;
+    height: 26px;
+    background: rgba(255, 216, 77, 0.55);
+    border: 1px dashed rgba(0,0,0,.25);
+    top: -12px;
+    left: 30px;
+    transform: rotate(-8deg);
+  }
+  .tape.blue{ left: auto; right: 40px; top: 130px; background: rgba(74,163,255,.45); }
+  .tape.pink{ left: -20px; top: 340px; background: rgba(255,154,162,.5); transform: rotate(12deg); }
+
+  /* 标题 */
+  .main-title{
+    font-family: "ZCOOL KuaiLe", "Ma Shan Zheng", "Caveat", cursive;
+    font-weight: 700;
+    font-size: 34px;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .main-title .highlight{
+    position: absolute;
+    left: -6px; right: -6px; bottom: 6px;
+    height: 14px;
+    background: var(--yellow);
+    z-index: -1;
+    transform: rotate(-1.5deg);
+    border-radius: 3px;
+  }
+  .sub{
+    font-family: "Gaegu", "Ma Shan Zheng", sans-serif;
+    font-size: 17px;
+    color: #555;
+    margin-bottom: 18px;
+  }
+
+  /* 日期切换 */
+  .tabs{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .tab{
+    flex: 1;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    background: #fff;
+    padding: 10px 6px;
+    text-align: center;
+    font-family: "ZCOOL KuaiLe", "Caveat", cursive;
+    font-size: 18px;
+    line-height: 1.2;
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .tab:hover{ transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+  .tab.active{
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 2px 2px 0 var(--red);
+  }
+  .tab .small{
+    font-family: "Gaegu", "Caveat", sans-serif;
+    font-size: 14px;
+    opacity: .85;
+  }
+
+  /* 每日总览卡片 */
+  .day-card{
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: #fff;
+    padding: 16px;
+    margin-bottom: 18px;
+    position: relative;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.15);
+  }
+  .day-card .big-num{
+    font-family: "Caveat", "ZCOOL KuaiLe", cursive;
+    font-weight: 700;
+    font-size: 44px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .day-card .day-label{
+    font-family: "ZCOOL KuaiLe", "Ma Shan Zheng", cursive;
+    font-size: 22px;
+    margin-top: 4px;
+  }
+  .day-card .date-text{
+    font-family: "Gaegu", sans-serif;
+    font-size: 16px;
+    color: #666;
+    margin-top: 2px;
+  }
+  .dashed{
+    border-bottom: 1.5px dashed #999;
+    margin: 12px 0 10px;
+  }
+  .route{
+    font-family: "Gaegu", "Ma Shan Zheng", sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .route .arrow{ color: var(--red); font-weight: 700; margin: 0 4px; }
+
+  /* 行程项 */
+  .trip-section{ display: none; }
+  .trip-section.active{ display: block; }
+
+  .item{
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-left: 6px solid var(--blue);
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+    margin-bottom: 14px;
+    position: relative;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.12);
+  }
+  .item.green{ border-left-color: var(--green); }
+  .item.red{ border-left-color: var(--red); }
+  .item.pink{ border-left-color: var(--pink); }
+
+  .time{
+    font-family: "Caveat", "Gaegu", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .item-title{
+    font-family: "ZCOOL KuaiLe", "Ma Shan Zheng", cursive;
+    font-size: 21px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .item-title .tag{
+    font-family: "Gaegu", sans-serif;
+    font-size: 14px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 2px 10px;
+    background: var(--yellow);
+  }
+  .item-desc{
+    font-family: "Gaegu", "Ma Shan Zheng", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #333;
+  }
+  .tip{
+    margin-top: 10px;
+    background: #fffbe8;
+    border-left: 3px solid var(--yellow);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: "Gaegu", "Ma Shan Zheng", sans-serif;
+    font-size: 16px;
+    color: #444;
+  }
+  .tip b{ color: var(--red); }
+
+  /* 小贴纸 */
+  .sticker{
+    display: inline-block;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 2px 10px;
+    background: #fff;
+    transform: rotate(-3deg);
+    font-family: "ZCOOL KuaiLe", "Caveat", cursive;
+    font-size: 15px;
+    margin-left: 6px;
+  }
+
+  @media (max-width: 480px){
+    .main-title{ font-size: 30px; }
+    .tab{ font-size: 16px; padding: 8px 4px; }
+    .day-card .big-num{ font-size: 40px; }
+    .item-title{ font-size: 19px; }
+    .item-desc{ font-size: 16px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="header-title">北京 48 小时</div>
-  <div class="sub-desc">12.31 落地通州 · 1.1 中轴线 · 1.2 东城到海淀 · 1.3 飞回上海</div>
 
-  <div class="tab-row">
-    <div class="tab active">31<br>12月</div>
-    <div class="tab">01<br>1月</div>
-    <div class="tab">02<br>1月</div>
-    <div class="tab">03<br>1月</div>
+<div class="book">
+  <div class="tape"></div>
+  <div class="tape blue"></div>
+  <div class="tape pink"></div>
+
+  <h1 class="main-title">
+    北京 48 小时
+    <span class="highlight"></span>
+  </h1>
+  <div class="sub">12.31 落地通州 · 1.1 中轴线 · 1.2 东城到海淀 · 1.3 飞回上海</div>
+
+  <div class="tabs">
+    <div class="tab active" data-day="d1">31<br><span class="small">12月</span></div>
+    <div class="tab" data-day="d2">01<br><span class="small">1月</span></div>
+    <div class="tab" data-day="d3">02<br><span class="small">1月</span></div>
+    <div class="tab" data-day="d4">03<br><span class="small">1月</span></div>
   </div>
 
-  <div class="day-banner">
-    <div class="big-num">31</div>
-    <div class="day-name">落地 · 通州一夜</div>
-    <div class="date-info">12 / 31 · 周四</div>
-    <div class="dash-line"></div>
-    <div class="route-text">北京南站 → 人大通州校区 → 南门涮肉（通州店） → 酒店</div>
-  </div>
+  <!-- 12.31 -->
+  <section class="trip-section active" id="d1">
+    <div class="day-card">
+      <div class="big-num">31</div>
+      <div class="day-label">落地 · 通州一夜</div>
+      <div class="date-text">12 / 31 · 周四</div>
+      <div class="dashed"></div>
+      <div class="route">北京南站 <span class="arrow">→</span> 人大通州校区 <span class="arrow">→</span> 南门涮肉 <span class="arrow">→</span> 酒店</div>
+    </div>
 
-  <div class="item">
-    <div class="time">17:30</div>
-    <div class="item-title">北京南站 · 到达</div>
-    <div class="item-desc">出站到东夏园约 75 分钟<br>高铁到站后走地铁，14 号线到金台路换 6 号线一路往东，东夏园站下。带箱子的话别选换乘站太多的路线，晚高峰打车走东六环反而更慢。</div>
-  </div>
+    <div class="item">
+      <div class="time">17:30</div>
+      <div class="item-title">北京南站 · 到达 <span class="tag">交通</span></div>
+      <div class="item-desc">出站到东夏园约 75 分钟。高铁到站后走地铁，14 号线到金台路换 6 号线一路往东，东夏园站下。带箱子别选换乘太多的路线，晚高峰打车走东六环反而更慢。</div>
+    </div>
 
-  <div class="item">
-    <div class="time">18:50</div>
-    <div class="item-title">中国人民大学通州校区</div>
-    <div class="item-desc">运河东大街 37 号 · 参观约 70 分钟<br>新校区在通州运河东大街，场馆和公共空间体量大、夜里灯光干净，适合慢慢走一圈。访客要提前通过学校访客系统或对接人报备，当天带身份证在东门登记。<br>提醒：校园不是景区，教学区、宿舍区不对外开放，只走公共区域和主轴线。天冷，别在室外站太久。</div>
-  </div>
+    <div class="item green">
+      <div class="time">18:50</div>
+      <div class="item-title">中国人民大学通州校区 <span class="tag">校园</span></div>
+      <div class="item-desc">运河东大街 37 号 · 参观约 70 分钟。新校区场馆和公共空间体量大，夜里灯光干净，适合慢慢走一圈。访客提前报备，带身份证在东门登记。</div>
+      <div class="tip"><b>小提醒：</b>校园不是景区，教学区、宿舍区不对外开放，只走公共区域和主轴线。天冷别在室外站太久。</div>
+    </div>
 
-  <div class="item">
-    <div class="time">20:00</div>
-    <div class="item-title">南门涮肉 · 通州店</div>
-    <div class="item-desc">运河码头 3 号 运河龙舫 · 人均 100—130 元<br>选通州店的唯一理由就是顺路——校区出来打车十来分钟。招牌是手切鲜羊肉配麻酱，冬天一锅炭火热气正好抵掉一路的寒气。<br>点单：手切羊肉、羊上脑、麻酱小料、糖蒜、烧饼。别一上来点太多，铜锅加汤后还可以续。</div>
-  </div>
+    <div class="item red">
+      <div class="time">20:00</div>
+      <div class="item-title">南门涮肉 · 通州店 <span class="tag">晚饭</span></div>
+      <div class="item-desc">运河码头 3 号 运河龙舫 · 人均 100—130 元。选这里就是顺路，校区出来打车十来分钟。招牌手切鲜羊肉配麻酱，冬天一锅热汽刚好抵掉寒气。</div>
+      <div class="tip"><b>点单建议：</b>手切羊肉、羊上脑、麻酱小料、糖蒜、烧饼。别一上来点太多，铜锅加汤后还能续。</div>
+    </div>
 
-  <div class="item">
-    <div class="time">21:40</div>
-    <div class="item-title">回酒店 · 汉庭西单店</div>
-    <div class="item-desc">6 号线 → 平安里换 4 号线 · 约 55 分钟<br>办理入住，把第二天要用的证件单独装一个口袋——故宫、国博、大会堂全靠刷证进。</div>
-  </div>
+    <div class="item pink">
+      <div class="time">21:40</div>
+      <div class="item-title">回酒店 · 汉庭西单店 <span class="tag">住宿</span></div>
+      <div class="item-desc">6 号线 → 平安里换 4 号线 · 约 55 分钟。办理入住后，把第二天要用的证件单独装一个口袋——故宫、国博、大会堂都要刷证进。</div>
+    </div>
+  </section>
+
+  <!-- 1.1 -->
+  <section class="trip-section" id="d2">
+    <div class="day-card">
+      <div class="big-num">01</div>
+      <div class="day-label">中轴线 · 新年第一天</div>
+      <div class="date-text">01 / 01 · 周五</div>
+      <div class="dashed"></div>
+      <div class="route">酒店 <span class="arrow">→</span> 天安门广场 <span class="arrow">→</span> 故宫 <span class="arrow">→</span> 景山 <span class="arrow">→</span> 什刹海</div>
+    </div>
+
+    <div class="item">
+      <div class="time">07:40</div>
+      <div class="item-title">起床出门 <span class="tag">早起</span></div>
+      <div class="item-desc">新年第一天别睡太晚。西单附近早餐选择很多，先吃热乎的，再步行或地铁去天安门。证件放最外层口袋。</div>
+    </div>
+
+    <div class="item red">
+      <div class="time">08:30</div>
+      <div class="item-title">天安门广场 <span class="tag">预约</span></div>
+      <div class="item-desc">新年人流会多，提前预约广场和毛主席纪念堂相关参观。到现场预留安检和步行时间，别把行程排太满。</div>
+      <div class="tip"><b>提醒：</b>证件、预约码、手机电量都提前检查；广场风大，围巾帽子别省。</div>
+    </div>
+
+    <div class="item green">
+      <div class="time">09:40</div>
+      <div class="item-title">故宫博物院 <span class="tag">重点</span></div>
+      <div class="item-desc">午门入，神武门出，约 3 小时。中轴线三大殿必看，东侧珍宝馆和钟表馆值得加钱。新年人多，建议先走主线再补侧翼。</div>
+      <div class="tip"><b>路线建议：</b>午门 → 太和殿 → 中和殿 → 保和殿 → 乾清宫 → 御花园 → 神武门。</div>
+    </div>
+
+    <div class="item">
+      <div class="time">13:10</div>
+      <div class="item-title">景山公园 <span class="tag">俯瞰</span></div>
+      <div class="item-desc">神武门对面就是景山，登万春亭看故宫全景，这是北京中轴线最经典的俯瞰位。公园不大，预留 40—60 分钟足够。</div>
+    </div>
+
+    <div class="item pink">
+      <div class="time">14:30</div>
+      <div class="item-title">什刹海 · 鼓楼一带 <span class="tag">休闲</span></div>
+      <div class="item-desc">景山出来去什刹海很顺。冬天湖面结冰后氛围感强，适合慢走拍照；南锣鼓巷别逛太久，商业化比较重。</div>
+      <div class="tip"><b>晚饭：</b>附近可选老北京炸酱面、卤煮、豆汁焦圈，看个人接受度。</div>
+    </div>
+  </section>
+
+  <!-- 1.2 -->
+  <section class="trip-section" id="d3">
+    <div class="day-card">
+      <div class="big-num">02</div>
+      <div class="day-label">东城到海淀 · 文化慢游</div>
+      <div class="date-text">01 / 02 · 周六</div>
+      <div class="dashed"></div>
+      <div class="route">国博 <span class="arrow">→</span> 天坛 <span class="arrow">→</span> 颐和园 <span class="arrow">→</span> 五道口</div>
+    </div>
+
+    <div class="item green">
+      <div class="time">09:00</div>
+      <div class="item-title">中国国家博物馆 <span class="tag">预约</span></div>
+      <div class="item-desc">东长安街 16 号 · 约 3 小时。国博藏品密度高，建议提前选 3—5 个重点展厅，别试图从头看到尾。</div>
+      <div class="tip"><b>必看方向：</b>古代中国、复兴之路、玉器、青铜器。现场讲解器或预约讲解更省力。</div>
+    </div>
+
+    <div class="item">
+      <div class="time">12:40</div>
+      <div class="item-title">天坛公园 <span class="tag">午后</span></div>
+      <div class="item-desc">从国博过去地铁约 30 分钟。天坛面积大，建议只走祈年殿、回音壁、圜丘这条主线，体力消耗会小很多。</div>
+    </div>
+
+    <div class="item red">
+      <div class="time">15:00</div>
+      <div class="item-title">颐和园 <span class="tag">重头戏</span></div>
+      <div class="item-desc">天坛后去颐和园，路程约 1 小时。冬日人少，昆明湖结冰后很有北方感；长廊、佛香阁、苏州街都值得停。</div>
+      <div class="tip"><b>建议：</b>北宫门进更顺路，东宫门出；穿防滑鞋，湖边风大。</div>
+    </div>
+
+    <div class="item pink">
+      <div class="time">19:00</div>
+      <div class="item-title">五道口 · 晚饭收尾 <span class="tag">夜宵</span></div>
+      <div class="item-desc">颐和园出来去五道口，地铁约 40 分钟。这里选择多，韩餐、火锅、烧烤都有，适合用一顿热饭结束整天暴走。</div>
+    </div>
+  </section>
+
+  <!-- 1.3 -->
+  <section class="trip-section" id="d4">
+    <div class="day-card">
+      <div class="big-num">03</div>
+      <div class="day-label">海淀半日 · 飞回上海</div>
+      <div class="date-text">01 / 03 · 周日</div>
+      <div class="dashed"></div>
+      <div class="route">北大/清华 <span class="arrow">→</span> 圆明园 <span class="arrow">→</span> 南站/机场</div>
+    </div>
+
+    <div class="item green">
+      <div class="time">08:30</div>
+      <div class="item-title">北大或清华校园 <span class="tag">校园</span></div>
+      <div class="item-desc">看预约情况二选一。北大适合看未名湖、博雅塔；清华适合看清华园、二校门、荷塘。冬季清晨人少，拍照干净。</div>
+      <div class="tip"><b>提醒：</b>校园参观都要提前预约，别临时硬闯。</div>
+    </div>
+
+    <div class="item">
+      <div class="time">10:40</div>
+      <div class="item-title">圆明园 <span class="tag">遗址</span></div>
+      <div class="item-desc">从北大/清华过去都方便，建议重点走长春园西洋楼遗址区。这里比想象中大，别只看门口，遗址区才是记忆点。</div>
+    </div>
+
+    <div class="item red">
+      <div class="time">12:30</div>
+      <div class="item-title">午餐后返程 <span class="tag">收尾</span></div>
+      <div class="item-desc">最后一顿简单吃，别安排太远的餐厅。下午按返程交通去北京南站或大兴机场，预留至少 2 小时以上机动时间。</div>
+      <div class="tip"><b>返程清单：</b>身份证、充电宝、手机充电器、酒店房卡、随身证件袋。</div>
+    </div>
+
+    <div class="item pink">
+      <div class="time">15:30 以后</div>
+      <div class="item-title">北京南站 / 大兴机场 <span class="tag">离开</span></div>
+      <div class="item-desc">按车次或航班时间提前抵达。北京很大，别低估去车站/机场的路上时间。48 小时结束，上海见。</div>
+    </div>
+  </section>
 
 </div>
+
+<script>
+  const tabs = document.querySelectorAll(".tab");
+  const sections = document.querySelectorAll(".trip-section");
+
+  tabs.forEach(tab=>{
+    tab.addEventListener("click", ()=>{
+      tabs.forEach(t=>t.classList.remove("active"));
+      sections.forEach(s=>s.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.day).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+</script>
+
 </body>
 </html>
