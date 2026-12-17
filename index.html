@@ -1,260 +1,165 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>北京爱情故事</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "ZCOOL KuaiLe", sans-serif;
-    }
-    body {
-      background: #fff;
-      color: #222;
-      padding: 16px;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23ddd' stroke-width='0.5'%3E%3Cpath d='M0 0h60v60H0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-    .container {
-      max-width: 420px;
-      margin: 0 auto;
-    }
-    h1 {
-      font-size: 32px;
-      text-align: center;
-      margin-bottom: 12px;
-      letter-spacing: 2px;
-      color: #222;
-      text-shadow: 2px 2px #ffd369;
-    }
-    .tab-wrap {
-      display: flex;
-      border: 2px solid #222;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-    .tab {
-      flex: 1;
-      text-align: center;
-      padding: 10px 4px;
-      cursor: pointer;
-      border-right: 1px solid #222;
-      background: #fff;
-      transition: 0.2s;
-    }
-    .tab:last-child { border-right: none; }
-    .tab.active {
-      background: #222;
-      color: #fff;
-    }
-    .day-title {
-      font-size: 20px;
-      margin: 20px 0 10px;
-      border-left: 4px solid #ff6b6b;
-      padding-left: 8px;
-    }
-    .item-card {
-      border: 2px solid #222;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #fff;
-      transform: rotate(-0.4deg);
-      box-shadow: 3px 3px 0 #222;
-    }
-    .item-title {
-      font-weight: bold;
-      font-size: 16px;
-    }
-    .tag {
-      font-size: 13px;
-      color: #555;
-      margin-left: 6px;
-    }
-    .note {
-      font-size: 13px;
-      color: #444;
-      margin-top: 6px;
-      border-top: 1px dashed #aaa;
-      padding-top: 6px;
-    }
-    .plan-b {
-      color: #2b78e4;
-    }
-    .nav-btn {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 10px;
-      border: 1px solid #222;
-      border-radius: 99px;
-      background: #e7f5ff;
-      font-size: 13px;
-      text-decoration: none;
-      color: #222;
-    }
-    .hidden-page {
-      display: none;
-    }
-    .check-item {
-      padding: 8px 0;
-      display: flex;
-      gap: 8px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北京 48 小时</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body {
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  background-color: #EDE7DA;
+  padding: 16px;
+}
+.wrap {
+  max-width: 410px;
+  margin: 0 auto;
+  background: #fff;
+  background-image: 
+    linear-gradient(#f0f0f0 1px, transparent 1px),
+    linear-gradient(90deg, #f0f0f0 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 92vh;
+  padding: 20px 16px;
+  border-radius: 12px;
+}
+.header-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  position: relative;
+}
+.header-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 6px;
+  background: #ffdd77;
+  z-index: -1;
+}
+.sub-desc {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.tab-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.tab {
+  flex: 1;
+  padding: 10px 4px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid #222;
+  font-size: 15px;
+  background: #fff;
+}
+.tab.active {
+  background: #222;
+  color: #fff;
+}
+.day-banner {
+  background: #fff;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.day-banner .big-num {
+  font-size: 36px;
+  font-weight: bold;
+  color: #ed6035;
+  line-height: 1;
+}
+.day-banner .day-name {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0 4px;
+}
+.day-banner .date-info {
+  font-size: 13px;
+  color: #666;
+}
+.dash-line {
+  border-bottom: 1px dashed #999;
+  margin: 10px 0;
+}
+.route-text {
+  font-size: 14px;
+  color: #444;
+}
+.item {
+  margin-bottom: 16px;
+}
+.time {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+}
+.item-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.item-desc {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.6;
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>北京爱情故事</h1>
-    <div class="tab-wrap">
-      <div class="tab active" data-page="page-route">行程</div>
-      <div class="tab" data-page="page-book">预约清单</div>
-      <div class="tab" data-page="page-tip">出行贴士</div>
-    </div>
+<div class="wrap">
+  <div class="header-title">北京 48 小时</div>
+  <div class="sub-desc">12.31 落地通州 · 1.1 中轴线 · 1.2 东城到海淀 · 1.3 飞回上海</div>
 
-    <!-- 行程页 -->
-    <div id="page-route">
-      <div class="day-title">12.31｜抵达日</div>
-      <div class="item-card">
-        <div class="item-title">北京南站到达 <span class="tag">抵达接驳</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=北京南站">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">中国人民大学通州校区 <span class="tag">访客提前预约</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=中国人民大学通州校区">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">南门涮肉（通州店） <span class="tag">铜锅涮肉</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=南门涮肉 通州店">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">返回汉庭西单商场店（灵境胡同） <span class="tag">休息休整</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=汉庭酒店 西单商场店 灵境胡同">高德导航</a>
-      </div>
-
-      <div class="day-title">1.1｜中轴线主线</div>
-      <div class="item-card">
-        <div class="item-title">天安门广场 <span class="tag">实名预约</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=天安门广场">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">人民大会堂 <span class="tag">参观预约（会议会临时关闭）</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=人民大会堂">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">国家博物馆 <span class="tag">免费预约</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=国家博物馆">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">四季民福（西单店） <span class="tag">京味烤鸭</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=四季民福 西单店">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">故宫博物院 <span class="tag">付费预约（核心）</span></div>
-        <div class="note">预案：故宫没约上 → 替换景山+中山公园+前门大街</div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=故宫博物院">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">烤肉宛（南礼士路总店） <span class="tag">炙子烤肉</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=烤肉宛 南礼士路总店">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">鼓楼、什刹海夜游 <span class="tag">免费散步</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=什刹海">高德导航</a>
-      </div>
-
-      <div class="day-title">1.2｜东城 + 海淀线</div>
-      <div class="item-card">
-        <div class="item-title">地坛公园 <span class="tag">门票预约</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=地坛公园">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">雍和宫 <span class="tag">付费预约</span></div>
-        <div class="note plan-b">Plan B：不想去雍和宫，更换为天坛公园｜门票预约</div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=雍和宫">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">七寻八找胡同菜 <span class="tag">胡同家常菜</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=七寻八找胡同菜 戏楼胡同">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">颐和园 <span class="tag">门票预约（冰场以官方通知为准）</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=颐和园">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">圆明园 <span class="tag">门票预约</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=圆明园遗址公园">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">安妮意大利菜 <span class="tag">意式简餐</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=安妮意大利餐厅">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">五道营胡同闲逛 <span class="tag">免费散步</span></div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=五道营胡同">高德导航</a>
-      </div>
-
-      <div class="day-title">1.3｜返程日</div>
-      <div class="item-card">
-        <div class="item-title">07:00 起床收拾行李 <span class="tag">返程准备</span></div>
-      </div>
-      <div class="item-card">
-        <div class="item-title">07:30 出发前往大兴机场 <span class="tag">机场线通勤</span></div>
-        <div class="note">机场三件套可选：美珍香｜肉脯零食、阳阳中国饭｜中式简餐、老舍茶馆｜茶饮小点</div>
-        <a class="nav-btn" href="amapuri://search?sourceApplication=appname&keywords=北京大兴国际机场">高德导航</a>
-      </div>
-      <div class="item-card">
-        <div class="item-title">10:30 航班返程上海 <span class="tag">登机返程</span></div>
-      </div>
-    </div>
-
-    <!-- 预约清单 -->
-    <div id="page-book" class="hidden-page">
-      <div class="day-title">预约勾选清单</div>
-      <div class="check-item"><input type="checkbox"> 人大通州校区访客预约</div>
-      <div class="check-item"><input type="checkbox"> 天安门广场</div>
-      <div class="check-item"><input type="checkbox"> 人民大会堂</div>
-      <div class="check-item"><input type="checkbox"> 国家博物馆</div>
-      <div class="check-item"><input type="checkbox"> 故宫博物院</div>
-      <div class="check-item"><input type="checkbox"> 雍和宫</div>
-      <div class="check-item"><input type="checkbox"> 地坛公园</div>
-      <div class="check-item"><input type="checkbox"> 颐和园</div>
-      <div class="check-item"><input type="checkbox"> 圆明园</div>
-      <div class="check-item"><input type="checkbox"> 天坛公园（备用PlanB）</div>
-    </div>
-
-    <!-- 贴士 -->
-    <div id="page-tip" class="hidden-page">
-      <div class="day-title">出行贴士</div>
-      <div class="item-card">
-        <div class="item-title">冬季出行</div>
-        <div class="note">北京冬天很冷，注意防风保暖；冰场开放务必提前查看官方公告。</div>
-      </div>
-      <div class="item-card">
-        <div class="item-title">门票与餐厅</div>
-        <div class="note">所有景区以官方小程序实时公告为准；跨年前后餐厅排队久，建议提前线上取号。</div>
-      </div>
-      <div class="item-card">
-        <div class="item-title">机场预留时间</div>
-        <div class="note">大兴机场线 + 值机安检预留充足缓冲，不要卡点。</div>
-      </div>
-    </div>
+  <div class="tab-row">
+    <div class="tab active">31<br>12月</div>
+    <div class="tab">01<br>1月</div>
+    <div class="tab">02<br>1月</div>
+    <div class="tab">03<br>1月</div>
   </div>
 
-  <script>
-    const tabs = document.querySelectorAll(".tab");
-    const pages = document.querySelectorAll("div[id^='page-']");
-    tabs.forEach(tab => {
-      tab.onclick = () => {
-        const targetId = tab.dataset.page;
-        tabs.forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        pages.forEach(p => p.classList.add("hidden-page"));
-        document.getElementById(targetId).classList.remove("hidden-page");
-      }
-    })
-  </script>
+  <div class="day-banner">
+    <div class="big-num">31</div>
+    <div class="day-name">落地 · 通州一夜</div>
+    <div class="date-info">12 / 31 · 周四</div>
+    <div class="dash-line"></div>
+    <div class="route-text">北京南站 → 人大通州校区 → 南门涮肉（通州店） → 酒店</div>
+  </div>
+
+  <div class="item">
+    <div class="time">17:30</div>
+    <div class="item-title">北京南站 · 到达</div>
+    <div class="item-desc">出站到东夏园约 75 分钟<br>高铁到站后走地铁，14 号线到金台路换 6 号线一路往东，东夏园站下。带箱子的话别选换乘站太多的路线，晚高峰打车走东六环反而更慢。</div>
+  </div>
+
+  <div class="item">
+    <div class="time">18:50</div>
+    <div class="item-title">中国人民大学通州校区</div>
+    <div class="item-desc">运河东大街 37 号 · 参观约 70 分钟<br>新校区在通州运河东大街，场馆和公共空间体量大、夜里灯光干净，适合慢慢走一圈。访客要提前通过学校访客系统或对接人报备，当天带身份证在东门登记。<br>提醒：校园不是景区，教学区、宿舍区不对外开放，只走公共区域和主轴线。天冷，别在室外站太久。</div>
+  </div>
+
+  <div class="item">
+    <div class="time">20:00</div>
+    <div class="item-title">南门涮肉 · 通州店</div>
+    <div class="item-desc">运河码头 3 号 运河龙舫 · 人均 100—130 元<br>选通州店的唯一理由就是顺路——校区出来打车十来分钟。招牌是手切鲜羊肉配麻酱，冬天一锅炭火热气正好抵掉一路的寒气。<br>点单：手切羊肉、羊上脑、麻酱小料、糖蒜、烧饼。别一上来点太多，铜锅加汤后还可以续。</div>
+  </div>
+
+  <div class="item">
+    <div class="time">21:40</div>
+    <div class="item-title">回酒店 · 汉庭西单店</div>
+    <div class="item-desc">6 号线 → 平安里换 4 号线 · 约 55 分钟<br>办理入住，把第二天要用的证件单独装一个口袋——故宫、国博、大会堂全靠刷证进。</div>
+  </div>
+
+</div>
 </body>
 </html>
